@@ -10,10 +10,10 @@
      into assets/brand (see its BRAND.lock; never edit those files here). Keep ?v=
      equal to the lock's version: scripts/check-brand.sh checks it. -->
 <link rel="preload" href="assets/brand/giraud-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/brand/tokens.css?v=ed2d3d665d32">
-<link rel="stylesheet" href="assets/brand/shell.css?v=ed2d3d665d32">
-<script src="assets/brand/shell.js?v=ed2d3d665d32" defer></script>
-<link rel="stylesheet" href="assets/site.css?v=c3919afc2779">
+<link rel="stylesheet" href="assets/brand/tokens.css?v=fc18c6f42fc1">
+<link rel="stylesheet" href="assets/brand/shell.css?v=fc18c6f42fc1">
+<script src="assets/brand/shell.js?v=fc18c6f42fc1" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=c01947b5e76b">
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -163,11 +163,10 @@
 
   <nav class="cl-shell" aria-label="Main">
     <div class="cl-shell-bar">
-      <a class="cl-wordmark" href="index.html"><img class="cl-wordmark-icon" src="assets/img/icon.png" alt="" width="30" height="30"><span>Comic<span class="cl-wordmark-land">Land</span></span></a>
+      <a class="cl-wordmark" href="index.html"><img class="cl-wordmark-icon" src="assets/brand/comicland-icon-90.png" alt="" width="30" height="30"><span class="cl-wordmark-text"><span>Comic<span class="cl-wordmark-land">Land</span></span><small class="cl-wordmark-sub">App</small></span></a>
       <button class="cl-menu-toggle" type="button" aria-expanded="false" aria-controls="cl-shell-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="cl-shell-menu" id="cl-shell-menu">
-      <div class="cl-nav-label">App</div>
       <a class="cl-nav-link" href="index.html">Home</a>
       <a class="cl-nav-link" href="index.html#features">Features</a>
       <a class="cl-nav-link" href="privacy.html" aria-current="page">Privacy</a>
@@ -179,7 +178,7 @@
         <div class="cl-nav-label">ComicLand</div>
         <a class="cl-nav-link cl-nav-link-quiet" href="https://web.comicland.net/catalog">Catalog</a>
         <a class="cl-nav-link cl-nav-link-quiet" href="https://blog.comicland.net/">Blog</a>
-        <a class="cl-nav-link cl-nav-link-quiet" href="index.html">App</a>
+        <span class="cl-nav-link cl-nav-link-quiet cl-nav-here">App</span>
         <a class="cl-nav-link cl-nav-link-quiet" href="https://board.comicland.net/">Board</a>
       </div>
     </div>

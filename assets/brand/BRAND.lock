@@ -1,14 +1,15 @@
 # ComicLand brand files, vendored by comicland-coord/brand/sync.sh. Do not edit
 # these copies: change comicland-coord/brand/files, commit, and run:
 #   brand/sync.sh <this repo> assets/brand
-source ed2d3d665d322d055ae5cd95cab929019b07d6e5
-version ed2d3d665d32
+source fc18c6f42fc107145be1322d3404d29987f98c73
+version fc18c6f42fc1
 sha256 87334fd9bb28fb083d83e2423b115acb3461cbba857079a8d7cc7c77b7aefb0e DM-SANS-OFL.txt
+sha256 e3a195d68a4645c88fc73820b579a707f149d5c83745bbf37d5bd858fae2a25d comicland-icon-90.png
 sha256 976314304d6861faeaec24486a67d9e19d274d66f010bb3140c7777f71a02049 dm-sans-latin-ext-wght-italic.woff2
 sha256 41ae966c9e847e1599d07e24ab47b582ae08be7409c48ec4f6d7b3451a6e13dd dm-sans-latin-ext-wght-normal.woff2
 sha256 5042714b45298a9022f0f1e03cee6b117bd00104760945d9bfef6f7b9c6a86d4 dm-sans-latin-wght-italic.woff2
 sha256 258f9f1b553bb57419619f41d3b1445226c7bc63d2a3409efef4a68426709e94 dm-sans-latin-wght-normal.woff2
 sha256 ae030e4837628257b3a1b96234d197b6f08a0e65af48440cbddc119580e0e11a giraud-bold.woff
-sha256 5403f15abd3ad219fd3210330634fda352a28eb46eaabbd991170b087f92ccd5 shell.css
+sha256 d404b05aa2dbd77450de6a5392c6da360d1a9e72a21cdace32264dc50366090f shell.css
 sha256 46a9e2d560fbfddcd0e4079affcdce8f744d67ff65711414a30abc520ad1ba94 shell.js
 sha256 5661e5751ff4e065ae84aded0783b27a264f58eb2ae7dd4a9cdfe3aadbc4fb45 tokens.css

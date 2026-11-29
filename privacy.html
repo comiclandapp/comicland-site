@@ -6,24 +6,20 @@
 <title>Privacy Policy — ComicLand</title>
 <meta name="description" content="ComicLand's privacy policy: what data the app collects, what stays on your device, and how third-party comic database logins are handled.">
 <link rel="icon" type="image/png" href="assets/img/icon.png">
+<!-- The shared ComicLand brand shell (#292/#295), vendored from comicland-coord/brand
+     into assets/brand (see its BRAND.lock; never edit those files here). Keep ?v=
+     equal to the lock's version: scripts/check-brand.sh checks it. -->
+<link rel="preload" href="assets/brand/giraud-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/brand/tokens.css?v=ed2d3d665d32">
+<link rel="stylesheet" href="assets/brand/shell.css?v=ed2d3d665d32">
+<script src="assets/brand/shell.js?v=ed2d3d665d32" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=c3919afc2779">
 <style>
-  :root {
-    --blue-dark: #2f77b0;
-    --blue-mid: #4a95cf;
-    --blue-light: #cbe8fb;
-    --blue-lighter: #e4f4fd;
-    --white: #ffffff;
-    --ink: #2c4a5e;
-    --ink-soft: #3c5a6e;
-  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   html, body { overflow-x: hidden; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--white);
     line-height: 1.6;
   }
   a { color: var(--blue-dark); }
@@ -35,7 +31,6 @@
   img { max-width: 100%; display: block; }
 
   header {
-    background-image: linear-gradient(180deg, rgba(203,232,251,0.82) 0%, rgba(185,222,249,0.88) 100%), url("assets/img/hero-bg.jpg");
     background-size: cover;
     background-position: left center;
     background-repeat: no-repeat;
@@ -50,9 +45,8 @@
     margin: 0 auto 18px;
   }
   header h1 {
-    margin: 0 0 8px;
-    font-size: 30px;
-    color: var(--blue-dark);
+    margin: 0 0 12px;
+    font-size: 40px;
   }
   header .updated {
     font-size: 14px;
@@ -119,21 +113,6 @@
     font-size: 0.9em;
   }
 
-  footer {
-    background: var(--blue-dark);
-    color: #cfe6f5;
-    text-align: center;
-    padding: 36px 0;
-    font-size: 14px;
-  }
-  footer a { color: #ffffff; }
-  footer .footer-links { margin-bottom: 12px; }
-  footer .footer-links a {
-    text-decoration: none;
-    font-weight: 600;
-    margin: 0 10px;
-  }
-  footer .footer-links a:hover { text-decoration: underline; }
 
   /* Phones: a three-column table can't fit, and scrolling it sideways
      hides the column that matters most. Each service becomes a card whose
@@ -141,7 +120,7 @@
   @media (max-width: 600px) {
     .wrap { padding: 0 18px; }
     header { padding: 36px 0 28px; }
-    header h1 { font-size: 26px; }
+    header h1 { font-size: 32px; }
     main { padding: 36px 0 56px; }
     h2 { font-size: 20px; margin-top: 32px; }
     .lede { font-size: 17px; padding: 16px 18px; }
@@ -182,10 +161,35 @@
 </head>
 <body>
 
-  <header>
+  <nav class="cl-shell" aria-label="Main">
+    <div class="cl-shell-bar">
+      <a class="cl-wordmark" href="index.html"><img class="cl-wordmark-icon" src="assets/img/icon.png" alt="" width="30" height="30"><span>Comic<span class="cl-wordmark-land">Land</span></span></a>
+      <button class="cl-menu-toggle" type="button" aria-expanded="false" aria-controls="cl-shell-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="cl-shell-menu" id="cl-shell-menu">
+      <div class="cl-nav-label">App</div>
+      <a class="cl-nav-link" href="index.html">Home</a>
+      <a class="cl-nav-link" href="index.html#features">Features</a>
+      <a class="cl-nav-link" href="privacy.html" aria-current="page">Privacy</a>
+      <a class="cl-nav-link" href="https://blog.comicland.net/contact/">Contact</a>
+      <div class="cl-shell-tools">
+        <a class="cl-get-app" href="https://apps.apple.com/app/id1002595108">Get the App</a>
+      </div>
+      <div class="cl-shell-bottom">
+        <div class="cl-nav-label">ComicLand</div>
+        <a class="cl-nav-link cl-nav-link-quiet" href="https://web.comicland.net/catalog">Catalog</a>
+        <a class="cl-nav-link cl-nav-link-quiet" href="https://blog.comicland.net/">Blog</a>
+        <a class="cl-nav-link cl-nav-link-quiet" href="index.html">App</a>
+        <a class="cl-nav-link cl-nav-link-quiet" href="https://board.comicland.net/">Board</a>
+      </div>
+    </div>
+  </nav>
+  <div class="cl-content">
+
+  <header class="page-header">
     <div class="wrap">
       <img class="icon" src="assets/img/icon.png" alt="ComicLand app icon">
-      <h1>Privacy Policy</h1>
+      <h1 class="display">Privacy Policy</h1>
       <div class="updated">Effective: August 30, 2026 &middot; Last updated: November 14, 2026</div>
       <a class="back" href="index.html">&larr; Back to ComicLand</a>
     </div>
@@ -317,6 +321,7 @@
       &copy; <span id="year"></span> ComicLand. All rights reserved.
     </div>
   </footer>
+  </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();

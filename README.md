@@ -27,6 +27,7 @@ Published via GitHub Pages, deploying from the `main` branch's root — any push
 ## Editing
 
 - All copy is plain HTML in `index.html` — no template system, just edit the text directly.
-- The "ComicLand" and "Features" headings are pre-rendered images (`assets/img/wordmark.png`, `assets/img/features-title.png`) using the app's own Comix Loud font — regenerate them (via any tool that can render that font to an image) if you need to change the wording, since the text isn't live/editable there.
+- The "ComicLand" wordmark and the display headings ("Features", "About ComicLand", "Privacy Policy") are live text in Giraud, the apps' brand face, so edit them like any other text.
+- The navigation rail (desktop) / top bar (phone), the colours and the fonts come from the shared ComicLand brand in `assets/brand/`, vendored from `comicland-coord/brand` with its `BRAND.lock`. Never edit those copies: change the source there and run `brand/sync.sh <this repo> assets/brand`. The site's own layer is `assets/site.css`. Before pushing, run `scripts/check-brand.sh` (it checks the copies against the lock and the `?v=` links; after editing `assets/site.css`, set its `?v=` in both pages to the first 12 hex digits of its sha256).
 - Screenshots (`assets/img/screenshot-*.jpg`) are from the current build; swap in new ones the same way if the UI changes significantly.
 - The "Download on the App Store" button is a plain styled link, not Apple's official badge — swap in Apple's actual SVG/PNG from their [marketing resources page](https://developer.apple.com/app-store/marketing/guidelines/) if you'd rather use that.

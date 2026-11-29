@@ -6,22 +6,20 @@
 <title>ComicLand — Your Comic Collection, Cataloged</title>
 <meta name="description" content="ComicLand is a free iOS app for cataloging, tracking, and reading your comic book collection. The iOS app is available now, with a new web and backend experience in active development.">
 <link rel="icon" type="image/png" href="assets/img/icon.png">
+<!-- The shared ComicLand brand shell (#292/#295), vendored from comicland-coord/brand
+     into assets/brand (see its BRAND.lock; never edit those files here). Keep ?v=
+     equal to the lock's version: scripts/check-brand.sh checks it. -->
+<link rel="preload" href="assets/brand/giraud-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/brand/tokens.css?v=ed2d3d665d32">
+<link rel="stylesheet" href="assets/brand/shell.css?v=ed2d3d665d32">
+<script src="assets/brand/shell.js?v=ed2d3d665d32" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=c3919afc2779">
 <style>
-  :root {
-    --blue-dark: #2f77b0;
-    --blue-mid: #4a95cf;
-    --blue-light: #cbe8fb;
-    --blue-lighter: #e4f4fd;
-    --white: #ffffff;
-  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   html, body { overflow-x: hidden; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: #2c4a5e;
-    background: var(--white);
     line-height: 1.55;
   }
   a { color: var(--blue-dark); }
@@ -34,7 +32,6 @@
 
   /* ---------- Hero ---------- */
   .hero {
-    background-image: linear-gradient(180deg, rgba(203,232,251,0.82) 0%, rgba(185,222,249,0.88) 100%), url("assets/img/hero-bg.jpg");
     background-size: cover;
     background-position: left center;
     background-repeat: no-repeat;
@@ -48,10 +45,10 @@
     box-shadow: 0 14px 30px rgba(20, 60, 90, 0.28);
     margin: 0 auto 28px;
   }
+  /* Live Giraud text in the brand blue, at the width the old image had. */
   .hero .wordmark {
-    width: 100%;
-    max-width: 560px;
     margin: 0 auto 24px;
+    font-size: clamp(48px, 13vw, 96px);
   }
   .hero .tagline {
     max-width: 640px;
@@ -61,19 +58,19 @@
   }
   .cta {
     display: inline-block;
-    background: var(--blue-dark);
-    color: var(--white);
+    background: var(--button);
+    color: #fff;
     font-weight: 600;
     font-size: 18px;
     text-decoration: none;
     padding: 16px 36px;
     border-radius: 999px;
-    box-shadow: 0 10px 24px rgba(47, 119, 176, 0.35);
+    box-shadow: 0 10px 24px rgba(6, 122, 181, 0.35);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   .cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(47, 119, 176, 0.45);
+    box-shadow: 0 14px 30px rgba(6, 122, 181, 0.45);
   }
   .soon {
     margin: 14px 0 0;
@@ -105,7 +102,7 @@
     border-radius: 28px;
     box-shadow: 0 20px 40px rgba(20, 60, 90, 0.22);
     border: 6px solid var(--white);
-    outline: 1px solid #eaf3fa;
+    outline: 1px solid var(--cl-line);
   }
   .screenshots figcaption {
     margin-top: 22px;
@@ -120,10 +117,9 @@
     padding: 64px 0 76px;
   }
   .features .features-title {
-    display: block;
-    width: 100%;
-    max-width: 420px;
-    margin: 0 auto 48px;
+    margin: 0 0 48px;
+    text-align: center;
+    font-size: clamp(44px, 9vw, 68px);
   }
   .feature-grid {
     display: grid;
@@ -141,10 +137,13 @@
   .feature-item p {
     margin: 0;
     font-size: 16px;
-    color: #3c5a6e;
+    color: var(--ink-soft);
   }
   @media (max-width: 700px) {
     .feature-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 400px) {
+    .cta { padding: 14px 24px; font-size: 16px; }
   }
 
   /* ---------- About ---------- */
@@ -154,44 +153,49 @@
     text-align: center;
   }
   .about h2 {
-    color: var(--blue-dark);
-    font-size: 28px;
+    font-size: 36px;
     margin-bottom: 20px;
   }
   .about p {
     max-width: 720px;
     margin: 0 auto 28px;
     font-size: 17px;
-    color: #3c5a6e;
+    color: var(--ink-soft);
   }
 
-  /* ---------- Footer ---------- */
-  footer {
-    background: var(--blue-dark);
-    color: #cfe6f5;
-    text-align: center;
-    padding: 40px 0;
-    font-size: 14px;
-  }
-  footer a { color: #ffffff; }
-  footer .footer-links {
-    margin-bottom: 14px;
-  }
-  footer .footer-links a {
-    text-decoration: none;
-    font-weight: 600;
-  }
-  footer .footer-links a:hover {
-    text-decoration: underline;
-  }
 </style>
 </head>
 <body>
 
+  <nav class="cl-shell" aria-label="Main">
+    <div class="cl-shell-bar">
+      <a class="cl-wordmark" href="index.html"><img class="cl-wordmark-icon" src="assets/img/icon.png" alt="" width="30" height="30"><span>Comic<span class="cl-wordmark-land">Land</span></span></a>
+      <button class="cl-menu-toggle" type="button" aria-expanded="false" aria-controls="cl-shell-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="cl-shell-menu" id="cl-shell-menu">
+      <div class="cl-nav-label">App</div>
+      <a class="cl-nav-link" href="index.html" aria-current="page">Home</a>
+      <a class="cl-nav-link" href="index.html#features">Features</a>
+      <a class="cl-nav-link" href="privacy.html">Privacy</a>
+      <a class="cl-nav-link" href="https://blog.comicland.net/contact/">Contact</a>
+      <div class="cl-shell-tools">
+        <a class="cl-get-app" href="https://apps.apple.com/app/id1002595108">Get the App</a>
+      </div>
+      <div class="cl-shell-bottom">
+        <div class="cl-nav-label">ComicLand</div>
+        <a class="cl-nav-link cl-nav-link-quiet" href="https://web.comicland.net/catalog">Catalog</a>
+        <a class="cl-nav-link cl-nav-link-quiet" href="https://blog.comicland.net/">Blog</a>
+        <a class="cl-nav-link cl-nav-link-quiet" href="index.html">App</a>
+        <a class="cl-nav-link cl-nav-link-quiet" href="https://board.comicland.net/">Board</a>
+      </div>
+    </div>
+  </nav>
+  <div class="cl-content">
+
   <section class="hero">
     <div class="wrap">
       <img class="icon" src="assets/img/icon.png" alt="ComicLand app icon">
-      <img class="wordmark" src="assets/img/wordmark.png" alt="ComicLand">
+      <h1 class="wordmark display">ComicLand</h1>
       <p class="tagline">Catalog, track, and read your comic collection on iPhone and iPad, with Android on the way. Add comics by hand, search comic databases, import, back up, and more. A web-backed collection experience is in development.</p>
       <a class="cta" href="https://apps.apple.com/app/id1002595108">Download on the App Store</a>
       <p class="soon">Coming soon to Android</p>
@@ -215,7 +219,7 @@
 
   <section class="features" id="features">
     <div class="wrap">
-      <img class="features-title" src="assets/img/features-title.png" alt="Features">
+      <h2 class="features-title display">Features</h2>
       <div class="feature-grid">
         <div class="feature-item">
           <h3>Catalog your collection</h3>
@@ -247,7 +251,7 @@
 
   <section class="about">
     <div class="wrap">
-      <h2>About ComicLand</h2>
+      <h2 class="display">About ComicLand</h2>
       <p>ComicLand is a free, independently developed app for organizing your comic book collection. The iPhone and iPad app is available now, and an Android version is coming soon. Meanwhile the domain model, backend import pipeline, and web frontend are being built out privately.</p>
       <p>The next step is web-backed collection browsing and, after that, account-based synchronization between the iOS and Android apps, backend, and web client.</p>
       <a class="cta" href="https://apps.apple.com/app/id1002595108">Download on the App Store</a>
@@ -264,6 +268,7 @@
       &copy; <span id="year"></span> ComicLand. All rights reserved.
     </div>
   </footer>
+  </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();

@@ -1,0 +1,104 @@
+/* ComicLand brand tokens (#292). One source of truth for every web property:
+   web.comicland.net (and dev-web), the blog, app.comicland.net and the board.
+   Source: comicland-coord/brand/files. Do not edit a vendored copy; change the
+   source and run brand/sync.sh into each repo (its BRAND.lock records the
+   source commit and each file's sha256, and a test in each repo checks them).
+
+   Fonts are self-hosted next to this file, so no property depends on another
+   origin at run time. DM Sans (SIL OFL, see DM-SANS-OFL.txt) covers Latin and
+   Latin Extended; other scripts fall back to the system UI face. Giraud Study
+   Prototype 9 Bold is the brand face the iOS and Android nav bars use. */
+
+@font-face {
+  font-family: "Giraud Study";
+  src: url("giraud-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans-latin-ext-wght-italic.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+:root {
+  /* Brand colours: the same in light and dark. */
+  --cl-navy: #033752;        /* bars and rails (the app's nav bar) */
+  --cl-blue: #067AB5;        /* buttons, active states, links on light */
+  --cl-land: #A9D7F0;        /* the LAND tint in the wordmark */
+  --cl-on-navy: #DCECF6;     /* text on navy */
+  --cl-on-navy-muted: #B9D8EA;
+  --cl-active: rgba(169, 215, 240, 0.18); /* pale-blue active state on navy */
+
+  /* Surfaces and text: light theme. */
+  --cl-ink: #212529;
+  --cl-muted: #657887;
+  --cl-line: #DCE4E9;
+  --cl-page: #FFFFFF;
+  --cl-surface: #FFFFFF;
+  --cl-tint: #E6F2F9;        /* pale-blue panels and chips */
+  --cl-link: #067AB5;
+
+  /* Type. Giraud is capitals-only display lettering: wordmarks and headings. */
+  --cl-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cl-font-brand: "Giraud Study", "DM Sans", sans-serif;
+  /* 27.7px desktop / 25px phone: the old Comix Loud sizes (14.4px, 13px) times
+     Giraud Bold's 1.925 brand scale, so the capitals stand as tall as before. */
+  --cl-wordmark-size: 27.7px;
+  --cl-wordmark-size-phone: 25px;
+
+  /* Shell geometry. */
+  --cl-rail-width: 222px;
+  --cl-bar-height: 60px;
+}
+
+/* Dark theme. Every property marks an explicit choice on <html> as
+   data-comicland-theme="light" | "dark" (absent or "system" follows the OS). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-comicland-theme="light"]) {
+    --cl-ink: #E6EDF2;
+    --cl-muted: #9FB3C1;
+    --cl-line: #29404F;
+    --cl-page: #0F2230;
+    --cl-surface: #15303F;
+    --cl-tint: #1B3A4C;
+    --cl-link: #6CC0EC;      /* #067AB5 is too dark to read on a dark page */
+  }
+}
+:root[data-comicland-theme="dark"] {
+  --cl-ink: #E6EDF2;
+  --cl-muted: #9FB3C1;
+  --cl-line: #29404F;
+  --cl-page: #0F2230;
+  --cl-surface: #15303F;
+  --cl-tint: #1B3A4C;
+  --cl-link: #6CC0EC;
+}

@@ -1,0 +1,78 @@
+/* The marketing site's own layer on the shared brand shell (#292/#295).
+   assets/brand/ (tokens.css, shell.css, shell.js, fonts) is vendored from
+   comicland-coord/brand: never edit it here. This file holds what both pages
+   share around it: the site colour names, dark mode, the rail's App Store
+   button, the Giraud display headings and the footer. */
+
+:root {
+  color-scheme: light dark;
+  /* The pages' colour names, now pointing at the brand tokens. */
+  --blue-dark: var(--cl-link);
+  --blue-lighter: var(--cl-tint);
+  --white: var(--cl-page);
+  --ink: var(--cl-ink);
+  --ink-soft: var(--cl-ink);
+  --button: var(--cl-blue);
+}
+
+body {
+  font-family: var(--cl-font-body);
+  color: var(--ink);
+  background: var(--cl-page);
+}
+
+.cl-content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.cl-content > main,
+.cl-content > .page { flex: 1 0 auto; }
+
+/* The hero wash over the comic-shelf photo, light or dark with the OS. */
+.hero, .page-header {
+  background-image:
+    linear-gradient(180deg,
+      light-dark(rgba(203, 232, 251, 0.82), rgba(15, 34, 48, 0.86)) 0%,
+      light-dark(rgba(185, 222, 249, 0.88), rgba(15, 34, 48, 0.94)) 100%),
+    url("img/hero-bg.jpg");
+}
+
+/* Giraud, the apps' brand face, for the wordmark and the display headings;
+   it replaces the old pre-rendered Comix Loud images. */
+.display {
+  font-family: var(--cl-font-brand);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  color: var(--blue-dark);
+}
+
+.cl-get-app {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--cl-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cl-get-app:hover { background: #05679A; color: #fff; }
+
+footer {
+  background: var(--cl-page);
+  color: var(--cl-muted);
+  border-top: 1px solid var(--cl-line);
+  text-align: center;
+  padding: 24px 0;
+  font-size: 14px;
+}
+footer a { color: var(--cl-link); }
+footer .footer-links a {
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+footer .footer-links a:hover { text-decoration: underline; }

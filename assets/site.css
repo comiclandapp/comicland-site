@@ -76,3 +76,33 @@ footer .footer-links a {
   font-weight: 600;
 }
 footer .footer-links a:hover { text-decoration: underline; }
+
+/* The property subline and rail spacing, one pattern on every property
+   (comicland-coord specs/web-rail-2026-11-29.md, #315/#323): the property's
+   name under the wordmark text in the board's WORKSPACE style, nav links
+   after one gap, and this property's own link in the bottom group shown as
+   plain text. The vendored shell.css is untouched. */
+.cl-wordmark { align-items: flex-start; }
+/* Centres the 30px icon on the 27.7px wordmark line, not on the two-line block. */
+.cl-wordmark-icon { margin-top: -1px; }
+.cl-wordmark-text { display: flex; flex-direction: column; }
+.cl-wordmark-sub {
+  display: block;
+  margin-top: 9px;
+  font-family: var(--cl-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cl-on-navy-muted);
+}
+.cl-shell-menu > :first-child { margin-top: 40px; }
+.cl-nav-here { cursor: default; }
+.cl-nav-here:hover { background: none; color: var(--cl-on-navy-muted); }
+@media (max-width: 999.98px) {
+  .cl-wordmark { align-items: center; }
+  .cl-wordmark-icon { margin-top: 0; }
+  .cl-wordmark-sub { display: none; }
+  .cl-shell-menu > :first-child { margin-top: 14px; }
+}

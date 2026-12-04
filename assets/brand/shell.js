@@ -19,6 +19,11 @@
       }
     });
     document.addEventListener('click', function (event) {
+      // Ignore clicks whose target left the document by the time the event
+      // reaches here: the theme button redraws its own icon, so a tap on its
+      // <svg> detaches that node and this handler would shut the menu on the
+      // same tap (#492). A detached target is not an outside click.
+      if (!document.contains(event.target)) { return; }
       if (shell.hasAttribute('data-open') && !shell.contains(event.target)) {
         setOpen(shell, button, false);
       }

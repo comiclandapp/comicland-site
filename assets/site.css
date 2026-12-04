@@ -61,6 +61,28 @@ body {
 }
 .cl-get-app:hover { background: #05679A; color: #fff; }
 
+/* Theme switch in the rail tools (#492), as on the blog and status page:
+   "Get the App" and the System/Light/Dark button on one row. */
+.cl-shell-tools { display: flex; align-items: center; gap: 12px; }
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--cl-on-navy);
+  border-radius: 7px;
+  cursor: pointer;
+}
+#theme-toggle:hover, #theme-toggle:focus-visible { background: var(--cl-active); color: #fff; }
+/* Taps land on the button, not its icon: the icon is replaced on every change,
+   and a tap on a removed node looks like a tap outside the menu to the brand
+   shell.js, which then closes the phone menu. */
+#theme-toggle svg { pointer-events: none; }
+
 footer {
   background: var(--cl-page);
   color: var(--cl-muted);

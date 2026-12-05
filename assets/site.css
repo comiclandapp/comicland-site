@@ -83,21 +83,34 @@ body {
    shell.js, which then closes the phone menu. */
 #theme-toggle svg { pointer-events: none; }
 
+/* #447 footer A, the same 3-column bar as the web app and the blog: the
+   property's name / one copyright line / its links, 13px muted with a top
+   rule; three centred lines on phones. */
 footer {
   background: var(--cl-page);
   color: var(--cl-muted);
   border-top: 1px solid var(--cl-line);
-  text-align: center;
-  padding: 24px 0;
-  font-size: 14px;
+  padding: 16px 0;
+  font-size: 13px;
 }
+footer .footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
 footer a { color: var(--cl-link); }
-footer .footer-links a {
-  margin: 0 10px;
-  text-decoration: none;
-  font-weight: 600;
+@media (max-width: 700px) {
+  footer .footer-inner {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+  footer nav { justify-content: center; }
 }
-footer .footer-links a:hover { text-decoration: underline; }
 
 /* The property subline and rail spacing, one pattern on every property
    (comicland-coord specs/web-rail-2026-11-29.md, #315/#323): the property's

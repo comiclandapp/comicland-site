@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/brand/shell.css?v=dcee575908a0">
 <script src="assets/brand/shell.js?v=dcee575908a0" defer></script>
 <script src="assets/theme.js?v=88fa682d9829"></script>
-<link rel="stylesheet" href="assets/site.css?v=3c82cc5fa6fa">
+<link rel="stylesheet" href="assets/site.css?v=553fe5af0ab7">
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -160,7 +160,7 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 
   <nav class="cl-shell" aria-label="Main">
     <div class="cl-shell-bar">
@@ -314,19 +314,18 @@
   </main>
 
   <footer>
-    <div class="wrap">
-      <div class="footer-links">
+    <div class="wrap footer-inner">
+      <span>ComicLand App</span>
+      <span>Copyright &copy; 2026 Antonio Montes. All rights reserved.</span>
+      <nav aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="https://blog.comicland.net/contact" target="_blank" rel="noopener">Contact</a>
-      </div>
-      &copy; <span id="year"></span> ComicLand. All rights reserved.
+        <a href="#top">Back to top</a>
+      </nav>
     </div>
   </footer>
   </div>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 
 </body>
 </html>

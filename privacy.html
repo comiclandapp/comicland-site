@@ -191,7 +191,7 @@
     <div class="wrap">
       <img class="icon" src="assets/img/icon.png" alt="ComicLand app icon">
       <h1 class="display">Privacy Policy</h1>
-      <div class="updated">Effective: August 30, 2026 &middot; Last updated: November 14, 2026</div>
+      <div class="updated">Effective: August 30, 2026 &middot; Last updated: December 13, 2026</div>
       <a class="back" href="index.html">&larr; Back to ComicLand</a>
     </div>
   </header>
@@ -199,10 +199,17 @@
   <main>
     <div class="wrap">
 
-      <p class="lede">ComicLand runs on your own devices: iPhone, iPad, Mac, Apple Watch and Android. There is no ComicLand account, no ComicLand server, and no analytics, crash-reporting service or advertising code anywhere in the app. Your collection stays on your device unless you export it yourself.</p>
+      <p class="lede">ComicLand runs on your own devices: iPhone, iPad, Mac, Apple Watch and Android. Everything you enter stays on your device. If you want the same library on more than one device, you can create a ComicLand account, and only then does your library go to a ComicLand server &mdash; described below. There is no analytics, crash-reporting or advertising code anywhere in the app.</p>
+
+      <h2>Your ComicLand account, and what it syncs</h2>
+      <p>ComicLand works without an account. Creating one is optional, and it exists for one purpose: keeping the same library on your devices. You create it in the app, with your name, a username, an email address and a password. You can sign in with your Google account instead of a ComicLand password. You can change the email address later from the account screen.</p>
+      <p>With an account and Sync turned on, the app uploads your library to ComicLand's server so your other devices can download it. What is sent is the same information you see in the app, in full: comics, series, publishers, creators, characters, reading orders and the relationships between them, and your own notes, ratings, reading status, prices paid, purchase dates and where you bought things. Cover thumbnails made from your own images go up as 512-pixel JPEGs re-encoded on the device, without the camera's location or any other photo metadata. Your original photos are not uploaded.</p>
+      <p>Each signed-in device sends a random identifier generated for that installation, and the device's name &mdash; or its maker and model &mdash; so the account's device list can name them. That identifier is not used for advertising, and not to follow you across other apps or websites.</p>
+      <p>Signing out stops that device syncing. Deleting your account removes the account and the library synced to it from the server; you can do this in the app, or at <a href="https://web.comicland.net/account/delete">web.comicland.net/account/delete</a> without the app. Server backups keep a copy only until they expire on their normal cycle, and they are not edited when an account is deleted: that account's data leaves them as they expire.</p>
+      <p>Traffic between the app and the server is encrypted in transit. Passwords are kept as hashes rather than text, and signing in issues a session token that expires.</p>
 
       <h2>What ComicLand stores on your device</h2>
-      <p>Everything you enter is saved in a database on your device. That includes comics, series, creators, publishers, characters, reading orders, notes, prices and status (owned, wishlist, for sale, for trade, loaned). ComicLand never uploads it to a server run by the developer, and no one but you can see it.</p>
+      <p>Everything you enter is saved in a database on your device. That includes comics, series, creators, publishers, characters, reading orders, notes, prices and status (owned, wishlist, for sale, for trade, loaned). It stays on your device unless you sign in to a ComicLand account with Sync turned on, described above.</p>
       <p>Like any app's data, on iPhone and iPad it is part of your device's own iCloud or computer backup if you have that turned on. On Android, ComicLand keeps its database out of Google's automatic backup and device-to-device transfer. To move a library to a new Android phone, use Back up and Restore in Settings.</p>
 
       <h2>Permissions</h2>
@@ -275,11 +282,11 @@
           </tbody>
         </table>
       </div>
-      <p>Passwords, keys and tokens are kept in secure storage on your device. On iPhone, iPad and Mac that's the Keychain, set to this device only, so they never sync to iCloud Keychain. On Android, they're encrypted with a key held by the Android Keystore. Each one is sent only to its own service's servers, to sign you in there. They are never sent to the developer or to any analytics or advertising company.</p>
+      <p>Passwords, keys and tokens are kept in secure storage on your device. On iPhone, iPad and Mac that's the Keychain, set to this device only, so they never sync to iCloud Keychain. On Android, they're encrypted with a key held by the Android Keystore. Each one is sent only to its own service's servers, to sign you in there. They are never sent to ComicLand's server or to any analytics or advertising company.</p>
       <p>ComicLand also looks up comics in Open Library, which needs no sign-in. Cover images load directly from wherever each service hosts them. That includes Amazon S3 for League of Comic Geeks.</p>
 
       <h2>Backup and export</h2>
-      <p>ComicLand can export your collection as a file, saved wherever you pick with your device's file picker. The developer never receives it.</p>
+      <p>ComicLand can export your collection as a file, saved wherever you pick with your device's file picker. The developer never receives it. Restoring a backup while signed in to a ComicLand account offers to put the restored library in that account, where it syncs like any other change and your other devices can download it.</p>
       <ul>
         <li><strong>iPhone and iPad:</strong> the export holds your collection data. Cover images you added are left out unless you tick "Include images". The export also holds the photo-library references described above.</li>
         <li><strong>Android:</strong> the export holds your collection database only. Cover images are not included.</li>
@@ -287,6 +294,7 @@
 
       <h2>Other things that leave your device, only when you choose</h2>
       <ul>
+        <li><strong>Sync:</strong> with a ComicLand account and Sync on, the library described above goes to ComicLand's server. Turn Sync off or sign out to stop it.</li>
         <li><strong>Sharing:</strong> sharing a cover or image hands that one image to the app you pick.</li>
         <li><strong>Technical support:</strong> this opens your own mail app with the app version in the subject. Nothing is sent until you send it.</li>
         <li><strong>Apple Watch:</strong> the watch app gets series lists and details from your iPhone, nowhere else.</li>
@@ -295,17 +303,18 @@
       </ul>
 
       <h2>Analytics, advertising and tracking</h2>
-      <p>ComicLand has no analytics or advertising code, and no crash-reporting service. On Android, crashes are written to a log on your device that you can read in Settings, and are never sent anywhere. On Android it doesn't use Google Play Services either. Nothing about how you use the app is collected or sent to the developer or to anyone else for tracking or advertising.</p>
+      <p>ComicLand has no analytics or advertising code, and no crash-reporting service. On Android, crashes are written to a log on your device that you can read in Settings, and are never sent anywhere. On Android it doesn't use Google Play Services either. Beyond the account and the library you choose to sync, nothing about how you use the app is collected or sent to the developer or to anyone else, for tracking, advertising or any other purpose.</p>
 
       <h2>Children's privacy</h2>
-      <p>ComicLand is not directed at children and does not knowingly collect personal information from anyone under 13. It has no account system and keeps data on your device, so it collects no personal information from anyone.</p>
+      <p>ComicLand is not directed at children and does not knowingly collect personal information from anyone under 13. An account needs an email address, so ComicLand asks that you do not create one if you are under 13. If you believe a child has created an account, write to us and we will delete it.</p>
 
       <h2>Deleting your data</h2>
       <p>To disconnect one service, delete its sign-in in ComicLand's settings (on most services this is Sign Out). That removes everything ComicLand kept for that service. Uninstalling ComicLand removes your collection database.</p>
+      <p>To delete your ComicLand account, use Delete Account on the account screen, or <a href="https://web.comicland.net/account/delete">web.comicland.net/account/delete</a>. That removes the account, the library synced to it, and the cover thumbnails that came with it. Signing out instead keeps the account and its synced library for your next sign-in.</p>
       <p>On iPhone, iPad and Mac, the system can keep Keychain items after you delete an app. Delete each service's sign-in before uninstalling if you want those removed too. On Android, uninstalling removes everything.</p>
 
       <h2>Changes to this policy</h2>
-      <p>If this policy changes, the "last updated" date above changes too. If ComicLand ever adds an online account or sync, this policy will be updated to describe it before that ships. Continued use of ComicLand after an update means you accept the revised policy.</p>
+      <p>If this policy changes, the "last updated" date above changes too. A change to the account or to what Sync sends will be described here before it ships. Continued use of ComicLand after an update means you accept the revised policy.</p>
 
       <h2>Contact</h2>
       <p>Questions about this policy or how ComicLand handles data can be sent to <a href="mailto:tony@comicland.net">tony@comicland.net</a>.</p>

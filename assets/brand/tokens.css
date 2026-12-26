@@ -50,7 +50,7 @@
 }
 
 :root {
-  /* Brand colours: the same in light and dark. */
+  /* Brand colors: the same in light and dark. */
   --cl-navy: #033752;        /* bars and rails (the app's nav bar) */
   --cl-blue: #067AB5;        /* buttons, active states, links on light */
   --cl-land: #A9D7F0;        /* the LAND tint in the wordmark */

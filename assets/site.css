@@ -1,12 +1,12 @@
 /* The marketing site's own layer on the shared brand shell (#292/#295).
    assets/brand/ (tokens.css, shell.css, shell.js, fonts) is vendored from
    comicland-coord/brand: never edit it here. This file holds what both pages
-   share around it: the site colour names, dark mode, the rail's App Store
+   share around it: the site color names, dark mode, the rail's App Store
    button, the Giraud display headings and the footer. */
 
 :root {
   color-scheme: light dark;
-  /* The pages' colour names, now pointing at the brand tokens. */
+  /* The pages' color names, now pointing at the brand tokens. */
   --blue-dark: var(--cl-link);
   --blue-lighter: var(--cl-tint);
   --white: var(--cl-page);
@@ -85,7 +85,7 @@ body {
 
 /* #447 footer A, the same 3-column bar as the web app and the blog: the
    property's name / one copyright line / its links, 13px muted with a top
-   rule; three centred lines on phones. */
+   rule; three centered lines on phones. */
 footer {
   background: var(--cl-page);
   color: var(--cl-muted);
@@ -118,7 +118,7 @@ footer a { color: var(--cl-link); }
    after one gap, and this property's own link in the bottom group shown as
    plain text. The vendored shell.css is untouched. */
 .cl-wordmark { align-items: flex-start; }
-/* Centres the 30px icon on the 27.7px wordmark line, not on the two-line block. */
+/* Centers the 30px icon on the 27.7px wordmark line, not on the two-line block. */
 .cl-wordmark-icon { margin-top: -1px; }
 .cl-wordmark-text { display: flex; flex-direction: column; }
 .cl-wordmark-sub {

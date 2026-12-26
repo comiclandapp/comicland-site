@@ -2,7 +2,7 @@
 // ComicLand site (web app, blog, status): localStorage 'comicland-theme' =
 // system | light | dark, applied as <html data-comicland-theme> (the brand
 // tokens.css reads it; absent or "system" follows the OS) and as the root
-// color-scheme (site.css's light-dark() colours resolve off it). Loaded in
+// color-scheme (site.css's light-dark() colors resolve off it). Loaded in
 // <head> without defer, so the stored choice applies before first paint.
 window.ComicLandTheme = (function () {
   var KEY = 'comicland-theme';
